@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/services/article_service.dart';
 import 'widgets/reader_loading_animation.dart';
 import '../../models/artilce.dart';
+import '../../data/services/saved_articles_service.dart';
 
 class ArticleReaderScreen extends StatefulWidget {
   final Article article;
@@ -20,8 +21,9 @@ class ArticleReaderScreen extends StatefulWidget {
 
 class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
   bool _isBookmarked = false;
-  final ArticleService _articleService = ArticleService();
 
+  final ArticleService _articleService = ArticleService();
+  final SavedArticlesService _savedArticlesService = SavedArticlesService();
   List<ArticleSection> _sections = [];
   bool _isLoadingContent = true;
   String? _contentError;
@@ -30,6 +32,7 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
   void initState() {
     super.initState();
     _loadSections();
+    _loadBookmarkStatus();
   }
 
   Future<void> _loadSections() async {
@@ -52,6 +55,32 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
         _isLoadingContent = false;
       });
     }
+  }
+
+  Future<void> _loadBookmarkStatus() async {
+    final isSaved = await _savedArticlesService.isArticleSaved(
+      widget.article.title,
+    );
+
+    if (!mounted) return;
+
+    setState(() {
+      _isBookmarked = isSaved;
+    });
+  }
+
+  Future<void> _toggleBookmark() async {
+    if (_isBookmarked) {
+      await _savedArticlesService.removeArticle(widget.article.title);
+    } else {
+      await _savedArticlesService.saveArticle(widget.article);
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _isBookmarked = !_isBookmarked;
+    });
   }
 
   void _showComingSoon() {
@@ -93,11 +122,7 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () {
-                            setState(() {
-                              _isBookmarked = !_isBookmarked;
-                            });
-                          },
+                          onPressed: _toggleBookmark,
                           icon: Icon(
                             _isBookmarked
                                 ? Icons.bookmark
