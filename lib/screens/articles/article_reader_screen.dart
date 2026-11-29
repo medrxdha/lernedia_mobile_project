@@ -73,7 +73,10 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
     if (_isBookmarked) {
       await _savedArticlesService.removeArticle(widget.article.title);
     } else {
-      await _savedArticlesService.saveArticle(widget.article);
+      await _savedArticlesService.saveArticle(
+        widget.article,
+        category: widget.category,
+      );
     }
 
     if (!mounted) return;

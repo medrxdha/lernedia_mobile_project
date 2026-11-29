@@ -1,16 +1,19 @@
 
 
+
 class Article {
   final String title;
   final String summary;
   final String? imageUrl;
   final String articleUrl;
+  final String category;
 
   const Article({
     required this.title,
     required this.summary,
     this.imageUrl,
     required this.articleUrl,
+    this.category = 'General',
   });
 
   factory Article.fromJson(Map<String, dynamic> json) {
@@ -28,8 +31,6 @@ class Article {
     );
   }
 }
-
-
 class ArticleSection {
   final String heading;
   final String content;
