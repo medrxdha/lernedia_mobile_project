@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../screens/home/home_screen.dart';
+
 import '../core/theme/app_theme.dart';
 
 class LernediaApp extends StatelessWidget {
@@ -11,7 +13,7 @@ class LernediaApp extends StatelessWidget {
       title: 'Lernedia',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const Scaffold(body: Center(child: Text('Welcome to Lernedia!'))),
+      home: const HomeScreen(),
     );
   }
 }
