@@ -1,11 +1,11 @@
+
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:http/http.dart' as http;
+import 'package:html/parser.dart' as html_parser;
 
 import '../../models/artilce.dart';
-
-import 'package:html/parser.dart' as html_parser;
 
 class ArticleService {
   static const String _baseUrl =
@@ -136,13 +136,26 @@ class ArticleService {
     }
 
     final document = html_parser.parse(response.body);
-
     final elements = document.querySelectorAll('h2, h3, p');
+
+    final excludedSections = {
+      'references',
+      'external links',
+      'further reading',
+      'see also',
+      'notes',
+      'bibliography',
+      'sources',
+      'citations',
+    };
 
     final List<ArticleSection> sections = [];
 
     String currentHeading = 'Introduction';
     final List<String> paragraphs = [];
+
+    bool skipTopLevelSection = false;
+    bool skipCurrentSubsection = false;
 
     void saveSection() {
       if (paragraphs.isNotEmpty) {
@@ -159,15 +172,29 @@ class ArticleService {
 
     for (final element in elements) {
       final tag = element.localName;
-      final text = element.text.trim();
+      final text = element.text
+          .replaceAll(RegExp(r'\[edit\]', caseSensitive: false), '')
+          .trim();
 
       if (text.isEmpty) continue;
 
-      if (tag == 'h2' || tag == 'h3') {
+      if (tag == 'h2') {
         saveSection();
+
         currentHeading = text;
+        skipTopLevelSection =
+            excludedSections.contains(text.toLowerCase());
+        skipCurrentSubsection = false;
+      } else if (tag == 'h3') {
+        saveSection();
+
+        currentHeading = text;
+        skipCurrentSubsection = skipTopLevelSection ||
+            excludedSections.contains(text.toLowerCase());
       } else if (tag == 'p') {
-        paragraphs.add(text);
+        if (!skipTopLevelSection && !skipCurrentSubsection) {
+          paragraphs.add(text);
+        }
       }
     }
 
