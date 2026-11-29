@@ -13,6 +13,7 @@ import 'widgets/home_bottom_navigation.dart';
 import 'widgets/article_loading_animation.dart';
 import 'widgets/article_error_animation.dart';
 import '../articles/article_reader_screen.dart';
+import '../library/library_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -133,7 +134,12 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: HomeBottomNavigation(
         currentIndex: 0,
         onTap: (index) {
-          if (index != 0) {
+          if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const LibraryScreen()),
+            );
+          } else if (index != 0) {
             _showComingSoon();
           }
         },
