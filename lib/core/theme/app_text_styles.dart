@@ -11,6 +11,8 @@ class AppTextStyles {
     color: AppColors.textPrimary,
   );
 
+  
+
   static final TextStyle title = GoogleFonts.lora(
     fontSize: 22,
     fontWeight: FontWeight.normal,
@@ -51,4 +53,56 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     color: AppColors.textSecondary,
   );
+
+
+  //------------------------------------
+  // Montserrat styles
+  static final TextStyle montserratHeading = GoogleFonts.montserrat(
+    fontSize: 28,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textPrimary,
+  );
+
+  static final TextStyle montserratTitle = GoogleFonts.montserrat(
+    fontSize: 22,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textPrimary,
+  );
+
+  static final TextStyle montserratReader = GoogleFonts.montserrat(
+    fontSize: 16,
+    height: 1.75,
+    color: AppColors.textPrimary,
+  );
+
+  static final TextStyle montserratBody = GoogleFonts.montserrat(
+    fontSize: 15,
+    height: 1.5,
+    color: AppColors.textPrimary,
+  );
+
+  static final TextStyle montserratSupporting = GoogleFonts.montserrat(
+    fontSize: 13,
+    height: 1.5,
+    color: AppColors.textSecondary,
+  );
+
+  static final TextStyle montserratButton = GoogleFonts.montserrat(
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+    color: AppColors.white,
+  );
+
+  static final TextStyle montserratLabel = GoogleFonts.montserrat(
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textSecondary,
+  );
+
+  static final TextStyle montserratScore = GoogleFonts.montserrat(
+    fontSize: 48,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primary,
+  );
+  //------------------------------------
 }
