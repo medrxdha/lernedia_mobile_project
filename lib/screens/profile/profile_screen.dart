@@ -4,6 +4,9 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import 'settings_screen.dart';
+import '../home/home_screen.dart';
+import '../home/widgets/home_bottom_navigation.dart';
+import '../library/library_screen.dart';
 
 class UserProfileData {
   final String fullName;
@@ -282,6 +285,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: AppSpacing.lg),
           ],
         ),
+      ),
+
+      bottomNavigationBar: HomeBottomNavigation(
+        currentIndex: 3,
+        onTap: (index) {
+          if (index == 0) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const HomeScreen()),
+            );
+          } else if (index == 2) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const LibraryScreen()),
+            );
+          } else if (index == 1) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('This feature will be available soon.'),
+              ),
+            );
+          }
+        },
       ),
     );
   }

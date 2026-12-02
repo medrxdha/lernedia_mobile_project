@@ -14,6 +14,7 @@ import 'widgets/article_loading_animation.dart';
 import 'widgets/article_error_animation.dart';
 import '../articles/article_reader_screen.dart';
 import '../library/library_screen.dart';
+import '../profile/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -138,6 +139,11 @@ class _HomeScreenState extends State<HomeScreen> {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const LibraryScreen()),
+            );
+          } else if (index == 3) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProfileScreen()),
             );
           } else if (index != 0) {
             _showComingSoon();
