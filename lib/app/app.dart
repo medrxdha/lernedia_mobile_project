@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../screens/home/home_screen.dart';
+import '../screens/authentication/welcome_screen.dart';
+import '../screens/authentication/login.dart';
 
 import '../core/theme/app_theme.dart';
 
@@ -13,7 +14,10 @@ class LernediaApp extends StatelessWidget {
       title: 'Lernedia',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const HomeScreen(),
+      home: const WelcomeScreen(),
+      routes: {
+        LoginScreen.routeName:(context) => LoginScreen(),
+      },
     );
   }
 }
