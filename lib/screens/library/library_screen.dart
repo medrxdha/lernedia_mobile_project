@@ -7,7 +7,6 @@ import '../articles/article_reader_screen.dart';
 import 'widgets/library_header.dart';
 import 'widgets/library_topic_filters.dart';
 import 'widgets/library_search_bar.dart';
-import '../profile/profile_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -173,16 +172,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
         onTap: (index) {
           if (index == 0) {
             Navigator.pop(context);
-          } else if (index != 2 && index != 3) {
+          } else if (index != 2) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('This feature will be available soon.'),
               ),
-            );
-          } else if (index == 3) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const ProfileScreen()),
             );
           }
         },
