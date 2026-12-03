@@ -9,7 +9,7 @@ import 'validators/auth_validators.dart';
 import 'widgets/register_actions.dart';
 import 'widgets/register_form.dart';
 import 'widgets/register_header.dart';
-import '../home/home_screen.dart';
+import '../onboarding/learning_profile_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   static const routeName = '/register';
@@ -79,11 +79,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (result.success) {
       
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        HomeScreen.routeName,
-        (_) => false,
-      );
+      Navigator.pushNamed(context, LearningProfileScreen.routeName,);
       return; // prevent accidental snackbar-on-dead-context
     }
 
