@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/services/article_service.dart';
 import '../../models/artilce.dart';
+import '../authentication/services/auth_service.dart'; 
 
 import 'widgets/home_header.dart';
 import 'widgets/welcome_section.dart';
@@ -29,11 +30,25 @@ class _HomeScreenState extends State<HomeScreen> {
   Article? _article;
   bool _isLoading = false;
   String? _errorMessage;
+  String? _firstName; 
 
   @override
   void initState() {
     super.initState();
     _loadArticle();
+    _loadUser();
+  }
+
+  Future<void> _loadUser() async {
+    final user = await AuthService.instance.currentUser();
+    if (!mounted) return;
+
+    final fullName = user?.fullName ?? '';
+    final first = fullName.trim().isEmpty
+        ? null
+        : fullName.trim().split(RegExp(r'\s+')).first;
+
+    setState(() => _firstName = first);
   }
 
   Future<void> _loadArticle() async {
@@ -79,7 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               const HomeHeader(),
               const SizedBox(height: AppSpacing.xl),
-              const WelcomeSection(),
+              WelcomeSection(firstName: _firstName),
               const SizedBox(height: AppSpacing.xl),
 
               RandomArticleButton(

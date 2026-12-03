@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lernedia_mobile_project/screens/authentication/register_screen.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -105,7 +106,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: AppSpacing.xl),
               LoginActions(
                 onLogin: _handleLogin,
-                onCreateAccount: () => Navigator.maybePop(context),
+                onCreateAccount: () => Navigator.pushNamed(context, RegisterScreen.routeName),
                 isLoading: _isLoading,
               ),
               const SizedBox(height: AppSpacing.lg),

@@ -53,9 +53,15 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     color: AppColors.textSecondary,
   );
+    // Form labels: Inter
+  static final TextStyle formLabel = GoogleFonts.inter(
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+}
 
-
-  //------------------------------------
+//------------------------------------
   // Montserrat styles
   static final TextStyle montserratHeading = GoogleFonts.montserrat(
     fontSize: 28,
