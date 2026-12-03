@@ -59,7 +59,7 @@ class AppTextStyles {
     fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
   );
-}
+
 
 //------------------------------------
   // Montserrat styles
