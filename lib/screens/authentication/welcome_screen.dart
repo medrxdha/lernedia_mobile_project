@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:lernedia_mobile_project/screens/authentication/register_screen.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -69,7 +70,7 @@ class WelcomeScreen extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      // TODO: Navigate to Sign Up screen
+                      Navigator.pushNamed(context, RegisterScreen.routeName);
                     },
                     child: const Text('Create Account'),
                   ),
