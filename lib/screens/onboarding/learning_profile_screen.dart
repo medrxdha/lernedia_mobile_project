@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../authentication/services/auth_service.dart';
+import '../../data/services/auth_service.dart';
+import '../../data/services/user_service.dart';
 import 'widgets/onboarding_progress_bar.dart';
 import 'widgets/info_card.dart';
 import 'topics_screen.dart';
@@ -63,10 +64,29 @@ class _LearningProfileScreenState extends State<LearningProfileScreen> {
     setState(() => _firstName = first);
   }
 
-  void _handleContinue() {
-    FocusScope.of(context).unfocus();
-    Navigator.pushNamed(context, TopicsScreen.routeName);  
-  }
+   Future<void> _handleContinue() async {
+      FocusScope.of(context).unfocus();
+      if (!(_formKey.currentState?.validate() ?? false)) return;
+      if (_occupation == null || _learningGoal == null) return;
+
+      try {
+        // Call the Business Logic layer
+        await UserService.instance.saveOnboardingProfile(
+          occupation: _occupation!,
+          age: _ageController.text.trim(),
+          learningGoal: _learningGoal!,
+        );
+
+        if (!mounted) return;
+        Navigator.pushNamed(context, TopicsScreen.routeName);
+        
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Failed to save profile. Please try again.')),
+        );
+      }
+    }
 
   @override
   Widget build(BuildContext context) {

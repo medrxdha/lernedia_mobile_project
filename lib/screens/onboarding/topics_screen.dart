@@ -6,6 +6,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import 'widgets/onboarding_progress_bar.dart';
 import 'widgets/topic_chip.dart';
+import '../../data/services/user_service.dart';
 
 class TopicsScreen extends StatefulWidget {
   static const routeName = '/topics';
@@ -47,11 +48,22 @@ class _TopicsScreenState extends State<TopicsScreen> {
     setState(() => _selectedTopics.add(label));
   }
 
-  void _handleContinue() {
-    // Step 3 is actually supposed to be the premium screen, but since we're not implementing it yet, I made it go straight to HomeScreen
-    Navigator.pushNamedAndRemoveUntil(context, HomeScreen.routeName, (_) => false);
-  }
+  Future<void> _handleContinue() async {
+      try {
+        // Call the Business Logic layer
+        await UserService.instance.saveUserTopics(_selectedTopics.toList());
 
+        if (!mounted) return;
+        // it's supposed to take to premium page, but for now, it only takes to the homePage
+        Navigator.pushNamedAndRemoveUntil(context, HomeScreen.routeName, (_) => false);
+        
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Failed to save topics. Please try again.')),
+        );
+      }
+    }
   @override
   Widget build(BuildContext context) {
     final count = _selectedTopics.length;

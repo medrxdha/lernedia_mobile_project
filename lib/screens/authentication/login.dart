@@ -6,7 +6,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/widgets/lernedia_logo.dart';
 import '../home/home_screen.dart';
-import 'services/auth_service.dart';
+import '../../data/services/auth_service.dart';
 import 'widgets/login_actions.dart';
 import 'widgets/login_form.dart';
 import 'widgets/login_header.dart';

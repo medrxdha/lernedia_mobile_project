@@ -4,7 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import 'login.dart';
-import 'services/auth_service.dart';
+import '../../data/services/auth_service.dart';
 import 'validators/auth_validators.dart';
 import 'widgets/register_actions.dart';
 import 'widgets/register_form.dart';

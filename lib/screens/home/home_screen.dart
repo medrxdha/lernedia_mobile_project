@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/services/article_service.dart';
 import '../../models/artilce.dart';
-import '../authentication/services/auth_service.dart'; 
+import '../../data/services/auth_service.dart'; 
 
 import 'widgets/home_header.dart';
 import 'widgets/welcome_section.dart';
