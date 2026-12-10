@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../core/logic/locale_cubit.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/app_localizations.dart';
 import 'profile_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -68,6 +71,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     required String message,
     required String confirmLabel,
   }) async {
+    final l10n = AppLocalizations.of(context)!;
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -77,13 +81,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Cancel', style: AppTextStyles.body),
+            child: Text(l10n.cancel, style: AppTextStyles.body),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('$confirmLabel tapped (MVP placeholder)')),
+                SnackBar(content: Text('$confirmLabel tapped')),
               );
             },
             child: Text(
@@ -124,12 +128,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Widget _buildLanguageChip({
+    required String code,
+    required String label,
+    required String currentCode,
+  }) {
+    final selected = currentCode == code;
+    return ChoiceChip(
+      label: Text(
+        label,
+        style: AppTextStyles.supporting.copyWith(
+          color: selected ? Colors.white : AppColors.textPrimary,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      selected: selected,
+      selectedColor: AppColors.primary,
+      backgroundColor: AppColors.surface,
+      onSelected: (_) => context.read<LocaleCubit>().changeLocale(code),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final currentLang = context.watch<LocaleCubit>().state.languageCode;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Settings',
+          l10n.settingsTitle,
           style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
         ),
         actions: [
@@ -153,7 +181,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'PERSONAL INFORMATION',
+              l10n.personalInformation,
               style: AppTextStyles.label.copyWith(
                 letterSpacing: 1.6,
                 fontWeight: FontWeight.w600,
@@ -161,28 +189,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppSpacing.md),
 
-            _buildField(label: 'Full name', controller: _nameController),
+            _buildField(label: l10n.fullName, controller: _nameController),
             _buildField(
-              label: 'Email address',
+              label: l10n.emailAddress,
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
             ),
             _buildField(
-              label: 'Phone number',
+              label: l10n.phoneNumber,
               controller: _phoneController,
               keyboardType: TextInputType.phone,
             ),
             _buildField(
-              label: 'Occupation',
+              label: l10n.occupation,
               controller: _occupationController,
             ),
             _buildField(
-              label: 'Age',
+              label: l10n.age,
               controller: _ageController,
               keyboardType: TextInputType.number,
             ),
             _buildField(
-              label: 'Main learning goal',
+              label: l10n.mainLearningGoal,
               controller: _goalController,
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -191,13 +219,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _saveChanges,
-                child: const Text('Save changes'),
+                child: Text(l10n.saveChanges),
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
 
             Text(
-              'ACCOUNT',
+              l10n.language.toUpperCase(),
+              style: AppTextStyles.label.copyWith(
+                letterSpacing: 1.6,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              children: [
+                _buildLanguageChip(
+                  code: 'en',
+                  label: 'English',
+                  currentCode: currentLang,
+                ),
+                _buildLanguageChip(
+                  code: 'fr',
+                  label: 'Français',
+                  currentCode: currentLang,
+                ),
+                _buildLanguageChip(
+                  code: 'ar',
+                  label: 'العربية',
+                  currentCode: currentLang,
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.lg),
+
+            Text(
+              l10n.account,
               style: AppTextStyles.label.copyWith(
                 letterSpacing: 1.6,
                 fontWeight: FontWeight.w600,
@@ -209,14 +267,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               width: double.infinity,
               child: OutlinedButton(
                 onPressed: () => _confirmAction(
-                  title: 'Log out',
-                  message: 'Are you sure you want to log out?',
-                  confirmLabel: 'Log out',
+                  title: l10n.logOut,
+                  message: l10n.logOutConfirm,
+                  confirmLabel: l10n.logOut,
                 ),
                 style: OutlinedButton.styleFrom(
                   backgroundColor: AppColors.surface,
                 ),
-                child: const Text('Log out'),
+                child: Text(l10n.logOut),
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -224,10 +282,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             InkWell(
               borderRadius: BorderRadius.circular(AppRadius.control),
               onTap: () => _confirmAction(
-                title: 'Delete account',
-                message:
-                    'This permanently deletes your account, saved articles, and learning progress.',
-                confirmLabel: 'Delete',
+                title: l10n.deleteAccount,
+                message: l10n.deleteAccountWarning,
+                confirmLabel: l10n.delete,
               ),
               child: Container(
                 width: double.infinity,
@@ -244,7 +301,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Delete account',
+                      l10n.deleteAccount,
                       style: AppTextStyles.body.copyWith(
                         fontWeight: FontWeight.w600,
                         color: _dangerText,
@@ -252,7 +309,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      'Permanently deletes your account, saved articles and learning progress.',
+                      l10n.deleteAccountWarning,
                       style: AppTextStyles.supporting.copyWith(
                         color: _dangerText,
                       ),

@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/app_localizations.dart';
 import 'settings_screen.dart';
 import '../home/home_screen.dart';
 import '../home/widgets/home_bottom_navigation.dart';
@@ -79,13 +80,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final int totalArticles =
         _topics.fold(0, (sum, topic) => sum + topic.completed);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Your profile',
+          l10n.profileTitle,
           style: AppTextStyles.montserratBody.copyWith(fontWeight: FontWeight.w600),
         ),
         actions: [
@@ -177,9 +179,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               child: Row(
                 children: [
-                  _StatItem(value: '$totalArticles', label: 'Articles read'),
-                  const _StatItem(value: '10', label: 'Quizzes taken'),
-                  const _StatItem(value: '5', label: 'Day streak'),
+                  _StatItem(value: '$totalArticles', label: l10n.articlesRead),
+                  _StatItem(value: '10', label: l10n.quizzesTaken),
+                  _StatItem(value: '5', label: l10n.dayStreak),
                 ],
               ),
             ),
@@ -187,7 +189,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             // Personal information card
             Text(
-              'PERSONAL INFORMATION',
+              l10n.personalInformation,
               style: AppTextStyles.label.copyWith(
                 letterSpacing: 1.6,
                 fontWeight: FontWeight.w600,
@@ -208,14 +210,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _InfoRow(label: 'Email', value: _profile.email),
-                  _InfoRow(label: 'Phone', value: _profile.phone),
+                  _InfoRow(label: l10n.email, value: _profile.email),
+                  _InfoRow(label: l10n.phone, value: _profile.phone),
                   _InfoRow(
-                    label: 'About you',
-                    value: '${_profile.occupation} · ${_profile.age} years',
+                    label: l10n.aboutYou,
+                    value: '${_profile.occupation} · ${_profile.age} ${l10n.years}',
                   ),
                   _InfoRow(
-                    label: 'Learning goal',
+                    label: l10n.learningGoal,
                     value: _profile.learningGoal,
                     isLast: true,
                   ),
@@ -226,33 +228,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             // Milestones earned
             Text(
-              'MILESTONES EARNED',
+              l10n.milestonesEarned,
               style: AppTextStyles.label.copyWith(
                 letterSpacing: 1.6,
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            const Row(
+            Row(
               children: [
                 Expanded(
                   child: _MilestoneCard(
                     icon: Icons.menu_book_outlined,
-                    label: 'First lesson',
+                    label: l10n.firstLesson,
                   ),
                 ),
-                SizedBox(width: AppSpacing.sm),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: _MilestoneCard(
                     icon: Icons.local_fire_department_outlined,
-                    label: '5-day streak',
+                    label: l10n.fiveDayStreak,
                   ),
                 ),
-                SizedBox(width: AppSpacing.sm),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: _MilestoneCard(
                     icon: Icons.psychology_outlined,
-                    label: 'Quiz starter',
+                    label: l10n.quizStarter,
                   ),
                 ),
               ],
@@ -260,10 +262,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: AppSpacing.xl),
 
             // Circular topics section
-            Text('Topic Progress', style: AppTextStyles.montserratTitle),
+            Text(l10n.topicProgress, style: AppTextStyles.montserratTitle),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Progress by topic',
+              l10n.progressByTopic,
               style: AppTextStyles.montserratSupporting,
             ),
             const SizedBox(height: AppSpacing.md),
@@ -302,8 +304,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             );
           } else if (index == 1) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('This feature will be available soon.'),
+              SnackBar(
+                content: Text(l10n.featureComingSoon),
               ),
             );
           }
