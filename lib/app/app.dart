@@ -4,6 +4,7 @@ import 'package:lernedia_mobile_project/screens/onboarding/topics_screen.dart';
 
 import '../core/logic/locale_cubit.dart';
 import '../core/theme/app_theme.dart';
+import '../features/profile/logic/profile_cubit.dart';
 import '../l10n/app_localizations.dart';
 import '../screens/authentication/login.dart';
 import '../screens/authentication/register_screen.dart';
@@ -16,8 +17,13 @@ class LernediaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => LocaleCubit(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => LocaleCubit()),
+        BlocProvider(
+          create: (_) => ProfileCubit()..loadProfile(),
+        ),
+      ],
       child: BlocBuilder<LocaleCubit, Locale>(
         builder: (context, locale) {
           return MaterialApp(
@@ -27,7 +33,7 @@ class LernediaApp extends StatelessWidget {
             locale: locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: const HomeScreen(),
+            home: HomeScreen(),
             routes: {
               LoginScreen.routeName: (context) => LoginScreen(),
               RegisterScreen.routeName: (context) => RegisterScreen(),

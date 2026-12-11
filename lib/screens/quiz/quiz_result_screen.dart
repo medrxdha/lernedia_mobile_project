@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/quiz_question.dart';
 
 class QuizResultScreen extends StatelessWidget {
@@ -22,6 +22,7 @@ class QuizResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final int correctCount = results.where((r) => r).length;
     final int total = questions.length;
     final int percent = total == 0 ? 0 : ((correctCount / total) * 100).round();
@@ -29,7 +30,7 @@ class QuizResultScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Quiz Summary',
+          l10n.quizSummary,
           style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
         ),
       ),
@@ -94,7 +95,7 @@ class QuizResultScreen extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () => Navigator.maybePop(context),
-                  child: const Text('Back to Home'),
+                  child: Text(l10n.backToHome),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
